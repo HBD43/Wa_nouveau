@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B63F6">
+<title>Wave — Recevez 10 000 F</title>
+<style>
+  :root{
+    --blue:#0B63F6;
+    --blue-2:#0A4BD0;
+    --blue-deep:#0838A8;
+    --ink:#0F1D3A;
+    --muted:#6B7A99;
+    --line:#E4EBF8;
+    --soft:#F5F8FF;
+    --yellow:#FFC53D;
+    --ok:#12B76A;
+    --r:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:#081A3F;
+    background-image:
+      radial-gradient(900px 520px at 12% -12%, rgba(29,107,255,.55), transparent 62%),
+      radial-gradient(760px 460px at 112% 112%, rgba(0,210,255,.28), transparent 62%);
+    display:flex;align-items:center;justify-content:center;
+    padding:18px;min-height:100vh;
+  }
+  .app{
+    position:relative;width:100%;max-width:420px;background:#fff;
+    border-radius:26px;overflow:hidden;
+    box-shadow:0 34px 90px rgba(2,10,30,.6), 0 2px 0 rgba(255,255,255,.6) inset;
+  }
+
+  /* ---------- Header ---------- */
+  .top{
+    position:relative;padding:18px 20px 16px;
+    background:linear-gradient(160deg,#1272FF 0%,var(--blue) 42%,var(--blue-deep) 100%);
+    color:#fff;overflow:hidden;
+  }
+  .top::after{
+    content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;
+    border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);
+  }
+  .topbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+  .logo{height:26px;display:block}
+  .pill{
+    font-size:11px;font-weight:600;letter-spacing:.4px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:5px 11px;border-radius:999px;
+  }
+  .hero{margin:22px 0 6px;position:relative;z-index:2}
+  .hero .kicker{
+    font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    color:#BFD8FF;
+  }
+  .hero .amount{
+    display:flex;align-items:baseline;gap:8px;margin-top:6px;
+  }
+  .hero .amount b{
+    font-size:40px;line-height:1;letter-spacing:-1.4px;font-weight:800;
+    color:#fff;
+  }
+  .hero .amount span{
+    font-size:15px;font-weight:700;color:var(--yellow);
+  }
+  .hero p{
+    margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#CBDDFF;max-width:300px;
+  }
+
+  /* ---------- Step bar ---------- */
+  .steps{
+    display:flex;gap:6px;padding:0 20px 14px;background:#fff;
+  }
+  .steps .bar{
+    flex:1;height:5px;border-radius:99px;background:#E6EDFB;overflow:hidden;
+  }
+  .steps .bar i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#1D8CFF,var(--blue));
+    transition:width .4s cubic-bezier(.22,.9,.3,1);
+  }
+  .steps .bar.on i{width:100%}
+
+  /* ---------- Screens ---------- */
+  .screen{padding:4px 20px 22px}
+  .screen[hidden]{display:none}
+  .title{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:6px 0 4px}
+  .sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+
+  /* ---------- Progress ---------- */
+  .meter{margin-bottom:14px}
+  .meter .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+  .meter .row span{font-size:12px;font-weight:600;color:var(--muted)}
+  .meter .row b{font-size:12.5px;font-weight:800;color:var(--blue)}
+  .track{height:8px;border-radius:99px;background:#EAF0FB;overflow:hidden}
+  .track i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#18C68B,#0B63F6);
+    transition:width .45s cubic-bezier(.22,.9,.3,1);
+  }
+
+  /* ---------- Share slots ---------- */
+  .slots{display:flex;flex-direction:column;gap:8px}
+  .slot{
+    display:flex;align-items:center;gap:12px;width:100%;
+    padding:11px 13px;border-radius:15px;border:1px solid var(--line);
+    background:#fff;cursor:pointer;text-align:left;
+    font-family:inherit;color:var(--ink);
+    transition:transform .12s ease, border-color .2s ease, background .2s ease;
+  }
+  .slot:active{transform:scale(.985)}
+  .slot .num{
+    width:27px;height:27px;flex:none;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#9AA9C4;background:#EEF3FD;
+    transition:all .25s ease;
+  }
+  .slot .txt{flex:1;font-size:13px;font-weight:600}
+  .slot .txt small{display:block;font-weight:500;font-size:11px;color:#93A2BD;margin-top:1px}
+  .slot .go{
+    width:30px;height:30px;flex:none;border-radius:50%;
+    display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,#25D366,#128C43);
+    box-shadow:0 4px 12px rgba(18,140,67,.3);
+  }
+  .slot .go svg{width:15px;height:15px}
+  .slot.done{border-color:#CFEFDD;background:#F3FCF8}
+  .slot.done .num{background:var(--ok);color:#fff}
+  .slot.done .go{background:#DDF3E7;color:var(--ok);box-shadow:none}
+  .slot .go svg.check{display:none}
+  .slot.done .go svg.send{display:none}
+  .slot.done .go svg.check{display:block}
+
+  .ghost{
+    margin-top:12px;width:100%;padding:12px;border-radius:14px;cursor:pointer;
+    background:#fff;border:1px dashed #C9D8F2;color:var(--blue);
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    transition:background .2s;
+  }
+  .ghost:active{background:#F3F7FF}
+
+  /* ---------- Buttons ---------- */
+  .cta{
+    width:100%;padding:15px;border:none;border-radius:15px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.2px;
+    color:#fff;background:linear-gradient(160deg,#1272FF,#0A4BD0);
+    box-shadow:0 12px 26px rgba(11,99,246,.32);
+    transition:transform .12s ease, opacity .2s ease, box-shadow .2s ease;
+    margin-top:16px;
+  }
+  .cta:active{transform:translateY(1px)}
+  .cta:disabled{
+    background:#DCE5F5;color:#96A5C0;box-shadow:none;cursor:not-allowed;
+  }
+  .hint{
+    text-align:center;font-size:11.5px;color:#93A2BD;margin-top:10px;
+  }
+
+  /* ---------- Fields ---------- */
+  .field{
+    display:flex;align-items:center;gap:10px;
+    border:1.5px solid var(--line);border-radius:15px;padding:0 13px;
+    background:#fff;transition:border-color .2s, box-shadow .2s;
+  }
+  .field:focus-within{border-color:#8FB6FF;box-shadow:0 0 0 4px rgba(11,99,246,.1)}
+  .field select{
+    border:none;background:none;font-family:inherit;font-size:14px;font-weight:700;
+    color:var(--ink);padding:14px 0;outline:none;cursor:pointer;
+  }
+  .field .sep{width:1px;height:22px;background:var(--line)}
+  .field input{
+    flex:1;border:none;outline:none;background:none;
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.6px;
+    color:var(--ink);padding:15px 0;min-width:0;
+  }
+  .field input::placeholder{font-weight:500;color:#AEBCD6;letter-spacing:.2px}
+
+  /* ---------- Boxes (PIN / code) ---------- */
+  .boxes{display:flex;gap:10px;justify-content:center;margin:20px 0 4px}
+  .boxes input{
+    width:100%;max-width:62px;height:62px;text-align:center;
+    font-family:inherit;font-size:24px;font-weight:800;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:16px;background:#fff;
+    outline:none;transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .boxes input:focus{border-color:#8FB6FF;box-shadow:0 0 0 4px rgba(11,99,246,.12);background:#fff}
+  .boxes input.filled{border-color:#BFD5FF;background:#F4F8FF}
+  .boxes.shake{animation:shake .38s ease}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(7px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(4px)}
+  }
+  .resend{
+    text-align:center;font-size:12px;color:var(--muted);margin-top:14px;
+  }
+  .resend button{
+    border:none;background:none;font-family:inherit;font-size:12px;font-weight:800;
+    color:var(--blue);cursor:pointer;padding:0;
+  }
+  .resend button:disabled{color:#A9B7D0;cursor:default}
+
+  .secure{
+    display:flex;align-items:center;gap:8px;justify-content:center;
+    margin-top:16px;font-size:11px;color:#96A5C0;font-weight:600;
+  }
+  .secure svg{width:13px;height:13px}
+
+  /* ---------- Success ---------- */
+  .done-wrap{text-align:center;padding:14px 0 6px}
+  .tick{
+    width:78px;height:78px;margin:6px auto 18px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,#25D07A,#0FA55F);
+    box-shadow:0 16px 34px rgba(18,183,106,.32);
+    animation:pop .5s cubic-bezier(.2,1.3,.4,1);
+  }
+  .tick svg{width:34px;height:34px}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .done-wrap h2{font-size:21px;font-weight:800;letter-spacing:-.4px;margin:0 0 8px}
+  .done-wrap p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 auto;max-width:280px}
+  .credit{
+    margin:18px auto 0;max-width:270px;padding:15px;border-radius:18px;
+    background:linear-gradient(160deg,#F2F8FF,#E5F0FF);
+    border:1px solid #D6E6FF;
+  }
+  .credit span{font-size:11px;font-weight:700;letter-spacing:.5px;color:#7994BF;text-transform:uppercase}
+  .credit b{display:block;font-size:27px;font-weight:800;color:var(--blue-deep);letter-spacing:-1px;margin-top:3px}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);
+    background:#0F1D3A;color:#fff;font-size:12.5px;font-weight:600;
+    padding:11px 17px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:all .3s ease;z-index:99;box-shadow:0 14px 30px rgba(0,0,0,.35);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="top">
+    <div class="topbar">
+      <svg class="logo" viewBox="0 0 96 30" aria-label="Wave">
+        <text x="0" y="22" fill="#fff" font-family="Inter,system-ui,sans-serif"
+              font-size="25" font-weight="800" letter-spacing="-1.5">wave</text>
+      </svg>
+      <span class="pill">Offre Sénégal</span>
+    </div>
+    <div class="hero">
+      <div class="kicker">Bonus de partage</div>
+      <div class="amount"><b>10 000</b><span>F CFA</span></div>
+      <p>Invitez vos amis sur WhatsApp et recevez votre crédit Wave dès maintenant.</p>
+    </div>
+  </header>
+
+  <div class="steps">
+    <div class="bar on" data-s="1"><i></i></div>
+    <div class="bar" data-s="2"><i></i></div>
+    <div class="bar" data-s="3"><i></i></div>
+    <div class="bar" data-s="4"><i></i></div>
+  </div>
+
+  <!-- ===== ÉTAPE 1 : PARTAGE ===== -->
+  <section class="screen" id="scr-share">
+    <h1 class="title">Partagez avec 10 amis</h1>
+    <p class="sub">Chaque partage vous rapproche de votre crédit de 10 000 F.</p>
+
+    <div class="meter">
+      <div class="row"><span>Contacts partagés</span><b id="count">0 / 10</b></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="slots" id="slots"></div>
+
+    <button class="ghost" id="copyBtn">Copier le message de partage</button>
+
+    <button class="cta" id="toPhone" disabled>Continuer</button>
+    <p class="hint" id="shareHint">Partagez avec les 10 contacts pour débloquer.</p>
+  </section>
+
+  <!-- ===== ÉTAPE 2 : NUMÉRO ===== -->
+  <section class="screen" id="scr-phone" hidden>
+    <h1 class="title">Votre compte Wave</h1>
+    <p class="sub">Saisissez le numéro associé à votre compte Wave.</p>
+
+    <div class="field">
+      <select id="country">
+        <option value="+221">🇸🇳 +221</option>
+        <option value="+225">🇨🇮 +225</option>
+        <option value="+226">🇧🇫 +226</option>
+        <option value="+223">🇲🇱 +223</option>
+        <option value="+224">🇬🇳 +224</option>
+        <option value="+228">🇹🇬 +228</option>
+        <option value="+229">🇧🇯 +229</option>
+      </select>
+      <div class="sep"></div>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel"
+             placeholder="77 000 00 00" maxlength="12">
+    </div>
+
+    <button class="cta" id="toPin" disabled>Continuer</button>
+    <div class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      </svg>
+      Connexion chiffrée
+    </div>
+  </section>
+
+  <!-- ===== ÉTAPE 3 : CODE PIN ===== -->
+  <section class="screen" id="scr-pin" hidden>
+    <h1 class="title">Code PIN</h1>
+    <p class="sub">Entrez le code PIN à 4 chiffres de votre compte Wave.</p>
+
+    <div class="boxes" id="pinBoxes">
+      <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+      <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+      <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+      <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+    </div>
